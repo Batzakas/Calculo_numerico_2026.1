@@ -5,19 +5,18 @@ import argparse
 from resolve_triangular import calcula_triangular
 
 '''
-q1.3a
-Apresente um algoritmo para resolução de um sistema linear do tipo 𝐴𝑥 = 𝑏, usando o método de eliminação de
-Gauss, que seja capaz de realizar o refinamento da solução de modo a obter uma solução melhorada com 𝑛 dígitos 
-corretos. O algoritmo deve receber como parâmetro a matriz de coeficientes (𝐴), o vetor de termos independentes
-(𝑏), o número de dígitos corretos (𝑛) da solução melhorada a ser obtida, o número máximo de iteração de refinamento
-(nmax) e devolver o vetor solução 𝑥, o erro relativo e o número de iterações 𝑖𝑡, obtidos/realizadas após o refinamento.
+ q1.5a
 
+ Apresente um algoritmo para resolução de um sistema linear
+ do tipo Ax = b, usando o método de iterativo de Gauss-Seidel,
+que seja capaz de obter uma solução aproximada com 𝑛 dígitos corretos.
+O algoritmo deve receber como parâmetro a matriz A, o vetor b, o número 
+de dígitos corretos n e o número máximo de iterações nMax e devolver a 
+solução aproximada x, o erro relativo er e o número de iterações it obtidos/realizadas
 '''
 
 def erro_relativo(vetorAtual, vetorPassado):
-    erro_rel = np.abs( (np.max(vetorAtual)-np.max(vetorPassado))
-               /np.max(vetorAtual) 
-              )
+    erro_rel= np.max(np.abs(vetorAtual - vetorPassado)) / np.max(np.abs(vetorAtual))
     return erro_rel if erro_rel>0 else 0
 
 def gauss_iterativo(A,b,n_digitos,max_iteracoes):
@@ -31,10 +30,10 @@ def gauss_iterativo(A,b,n_digitos,max_iteracoes):
     iteracoes = 1
 
     erro_rel = 1
-    if not converge_gauss(A):
-        print('matriz nao convergente para metodo de gauss')
-        return 0
-    while(erro_rel>tol and iteracoes<max_iteracoes and converge_gauss(A)):
+    if(not converge_gauss(A)):
+        #print("sistema nao converge")
+        return 0,0,0
+    while(erro_rel>tol and iteracoes<max_iteracoes):
         x_passado = x.copy()
         
         for i in range(n):
@@ -50,20 +49,16 @@ def gauss_iterativo(A,b,n_digitos,max_iteracoes):
 
     return x, iteracoes,erro_rel
 
+
 def converge_gauss(A):
-    A = np.abs(np.array(A,dtype=float))
+    A = np.abs(np.array(A, dtype=float))
     n = np.shape(A)[0]
-    beta = np.zeros(n)
-
     for i in range(n):
-        soma_ant = np.sum(A[i,:i]*beta[:i])
-        soma_apos = np.sum(A[i,i+1:])
-
-        beta[i] = (soma_ant+soma_apos)/A[i,i]
-
-        if beta[i] >=1.0:
+        soma = np.sum(A[i, :i]) + np.sum(A[i, i+1:])
+        if soma >= A[i, i]:
             return False
     return True
+
 
 
 

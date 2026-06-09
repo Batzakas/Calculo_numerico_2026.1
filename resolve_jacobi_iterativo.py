@@ -40,7 +40,7 @@ def jacobi_iterativo(A,b,n_digitos,max_iteracoes):
             soma =0.0
             for k in range(n):
                 if(k!=i):
-                    soma += (A[i,k]*x[k])
+                    soma += (A[i,k]*x_passado[k])
             
             x[i]=(b[i]-soma)/A[i,i]
         iteracoes+=1
